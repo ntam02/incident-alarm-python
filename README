@@ -1,0 +1,34 @@
+Intrusion Detection System by Nicholas Tam (ntam02)
+A simple intrusion detection and packet analysis tool built with Python and Scapy. 
+This program inspects live network traffic or PCAP files for common reconnaissance 
+scans and insecure credential transmission.
+
+This alarm currently detects:
+- NULL scans
+- FIN scans
+- XMAS scans
+- SMB scanning attempts
+- RDP scanning attempts
+- VNC scanning attempts
+- Nikto web vulnerability scanner signatures
+- Cleartext HTTP Basic Authentication credentials
+- FTP usernames and passwords sent in plaintext
+- IMAP credentials sent in plaintext
+
+Requirements:
+- Python 3
+- Scapy
+
+Install dependencies with:
+- pip install scapy
+
+Usage:
+    To scan a PCAP File:
+        - python3 IDS.py -r capture.pcap
+
+    To monitor Live Network Traffic:
+        - Linux/macOS:
+            sudo python3 IDS.py -i eth0
+        
+        - Windows (Sas Administrator):
+        python IDS.py -i Ethernet
